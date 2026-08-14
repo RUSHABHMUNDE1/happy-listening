@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Listening</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#171927;
+    color:white;
+    padding:22px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#8b7cff;
+}
+
+.founder{
+    font-size:14px;
+    color:#d6d6df;
+}
+
+/* MAIN */
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+.welcome{
+    background:linear-gradient(135deg,#6c63ff,#8d82ff);
+    color:white;
+    padding:28px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.welcome h1{
+    margin-bottom:8px;
+}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:white;
+    padding:22px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.stat h2{
+    font-size:28px;
+    margin-top:8px;
+}
+
+/* MESSAGE FORM */
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.form-box h2{
+    margin-bottom:18px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    margin:7px 0 14px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    font-size:15px;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+button{
+    border:none;
+    padding:11px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:14px;
+    margin-right:6px;
+}
+
+.add-btn{
+    background:#6c63ff;
+    color:white;
+}
+
+.call-btn{
+    background:#20a464;
+    color:white;
+}
+
+.save-btn{
+    background:#6c63ff;
+    color:white;
+}
+
+.delete-btn{
+    background:#e74c3c;
+    color:white;
+}
+
+/* MESSAGES */
+.messages{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 4px 15px rgba(0,0,0,.07);
+}
+
+.message{
+    border:1px solid #eee;
+    border-radius:13px;
+    padding:18px;
+    margin-top:15px;
+}
+
+.message-header{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.message h3{
+    margin-bottom:5px;
+}
+
+.phone{
+    color:#666;
+}
+
+.status{
+    display:inline-block;
+    background:#fff0c2;
+    color:#8b6800;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.message-text{
+    margin:15px 0;
+    line-height:1.5;
+}
+
+.suggestion{
+    margin-top:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    header{
+        padding:18px;
+        display:block;
+    }
+
+    .founder{
+        margin-top:8px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .message-header{
+        display:block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🎧 <span>Happy Listening</span>
+    </div>
+
+    <div class="founder">
+        Founder: <strong>Rishabh Munde</strong>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>Welcome to Happy Listening 👋</h1>
+
+        <p>
+            Listen to people, understand their concerns
+            and provide helpful suggestions.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <p>📩 Total Messages</p>
+            <h2 id="totalMessages">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>🆕 New Messages</p>
+            <h2 id="newMessages">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>📞 Contacted</p>
+            <h2 id="contactedMessages">0</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ADD MESSAGE -->
+
+    <div class="form-box">
+
+        <h2>📩 Add New Message</h2>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Person Name"
+        >
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Mobile Number"
+        >
+
+        <textarea
+            id="messageText"
+            placeholder="Write the message received..."
+        ></textarea>
+
+        <button class="add-btn" onclick="addMessage()">
+            ➕ Add Message
+        </button>
+
+    </div>
+
+
+    <!-- MESSAGE LIST -->
+
+    <div class="messages">
+
+        <h2>📨 Received Messages</h2>
+
+        <div id="messageList">
+
+            <p style="margin-top:15px;color:#777;">
+                No messages yet.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    🎧 Happy Listening |
+    Founder: Rishabh Munde
+
+</footer>
+
+
+<script>
+
+let messages =
+JSON.parse(localStorage.getItem("happyListeningMessages")) || [];
+
+
+/* ADD MESSAGE */
+
+function addMessage(){
+
+    let name =
+    document.getElementById("name").value.trim();
+
+    let phone =
+    document.getElementById("phone").value.trim();
+
+    let text =
+    document.getElementById("messageText").value.trim();
+
+
+    if(name === "" || phone === "" || text === ""){
+
+        alert("Please enter Name, Mobile Number and Message.");
+
+        return;
+    }
+
+
+    let newMessage = {
+
+        id: Date.now(),
+
+        name:name,
+
+        phone:phone,
+
+        text:text,
+
+        status:"New",
+
+        suggestion:"",
+
+        date:new Date().toLocaleString()
+
+    };
+
+
+    messages.unshift(newMessage);
+
+    saveMessages();
+
+    document.getElementById("name").value="";
+    document.getElementById("phone").value="";
+    document.getElementById("messageText").value="";
+
+    displayMessages();
+
+}
+
+
+/* DISPLAY */
+
+function displayMessages(){
+
+    let list =
+    document.getElementById("messageList");
+
+    if(messages.length === 0){
+
+        list.innerHTML =
+        '<p style="margin-top:15px;color:#777;">No messages yet.</p>';
+
+    }else{
+
+        list.innerHTML="";
+
+
+        messages.forEach(function(item){
+
+            let div =
+            document.createElement("div");
+
+            div.className="message";
+
+
+            div.innerHTML=`
+
+                <div class="message-header">
+
+                    <div>
+
+                        <h3>👤 ${escapeHTML(item.name)}</h3>
+
+                        <div class="phone">
+                            📞 ${escapeHTML(item.phone)}
+                        </div>
+
+                    </div>
+
+                    <span class="status">
+                        ${item.status}
+                    </span>
+
+                </div>
+
+
+                <div class="message-text">
+
+                    <strong>Message:</strong><br>
+
+                    ${escapeHTML(item.text)}
+
+                </div>
+
+
+                <small>
+                    🕐 ${escapeHTML(item.date)}
+                </small>
+
+
+                <div style="margin-top:15px;">
+
+                    <button
+                        class="call-btn"
+                        onclick="callPerson('${encodeURIComponent(item.phone)}', ${item.id})">
+
+                        📞 Call
+
+                    </button>
+
+
+                    <button
+                        class="save-btn"
+                        onclick="showSuggestion(${item.id})">
+
+                        💬 Suggestion
+
+                    </button>
+
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteMessage(${item.id})">
+
+                        🗑 Delete
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="suggestion-${item.id}"
+                    class="suggestion ${item.suggestion ? '' : 'hidden'}">
+
+                    <textarea
+                        id="suggestionText-${item.id}"
+                        placeholder="Write suggestion / follow-up / remark..."
+                    >${escapeHTML(item.suggestion)}</textarea>
+
+                    <button
+                        class="save-btn"
+                        onclick="saveSuggestion(${item.id})">
+
+                        💾 Save Suggestion
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            list.appendChild(div);
+
+        });
+
+    }
+
+
+    updateStats();
+
+}
+
+
+/* CALL */
+
+function callPerson(phoneEncoded,id){
+
+    let phone=decodeURIComponent(phoneEncoded);
+
+    window.location.href="tel:"+phone;
+
+    let item =
+    messages.find(x => x.id === id);
+
+    if(item){
+
+        item.status="Contacted";
+
+        saveMessages();
+
+        displayMessages();
+
+    }
+
+}
+
+
+/* SHOW SUGGESTION */
+
+function showSuggestion(id){
+
+    let box =
+    document.getElementById("suggestion-"+id);
+
+    box.classList.remove("hidden");
+
+}
+
+
+/* SAVE SUGGESTION */
+
+function saveSuggestion(id){
+
+    let text =
+    document.getElementById("suggestionText-"+id).value.trim();
+
+
+    let item =
+    messages.find(x => x.id === id);
+
+
+    if(item){
+
+        item.suggestion=text;
+
+        item.status="Contacted";
+
+        saveMessages();
+
+        displayMessages();
+
+        alert("Suggestion saved successfully.");
+
+    }
+
+}
+
+
+/* DELETE */
+
+function deleteMessage(id){
+
+    if(confirm("Delete this message?")){
+
+        messages =
+        messages.filter(x => x.id !== id);
+
+        saveMessages();
+
+        displayMessages();
+
+    }
+
+}
+
+
+/* SAVE DATA */
+
+function saveMessages(){
+
+    localStorage.setItem(
+        "happyListeningMessages",
+        JSON.stringify(messages)
+    );
+
+}
+
+
+/* STATISTICS */
+
+function updateStats(){
+
+    document.getElementById("totalMessages").innerText =
+    messages.length;
+
+
+    document.getElementById("newMessages").innerText =
+    messages.filter(x => x.status === "New").length;
+
+
+    document.getElementById("contactedMessages").innerText =
+    messages.filter(x => x.status === "Contacted").length;
+
+}
+
+
+/* SECURITY FOR TEXT */
+
+function escapeHTML(text){
+
+    return String(text)
+
+    .replace(/&/g,"&amp;")
+
+    .replace(/</g,"&lt;")
+
+    .replace(/>/g,"&gt;")
+
+    .replace(/"/g,"&quot;")
+
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* LOAD */
+
+displayMessages();
+
+</script>
+
+</body>
+</html>
